@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحليل البيانات — عيادة الدكتور إبراهيم عبد الجليل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../theme/themes.js"></script>
+  <script src="../theme/engine.js"></script>
+  <link rel="stylesheet" href="../theme/base.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-3 px-2 py-3 mb-4 border-b border-light-outline-variant">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">local_hospital</span></div>
+        <div class="min-w-0">
+          <div class="font-headline text-label-lg text-light-on-surface leading-snug" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</div>
+          <div class="text-body-sm text-light-on-surface-variant">الباطنة العامة والقلب</div>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-1 flex-1" aria-label="القائمة الرئيسية">
+        <a href="../desktop-dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>لوحة العيادة</span></a>
+        <a href="../desktop-appointments/Appointments.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>الحجوزات</span></a>
+        <a href="../desktop-queue/Queue.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">groups</span><span>طابور اليوم</span></a>
+        <a href="../desktop-emergency/Emergency.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-error hover:bg-light-error-container/40 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">emergency</span><span>إضافة طوارئ</span></a>
+        <a href="../desktop-patients/Patients.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">folder_shared</span><span>ملف المريض</span></a>
+        <a href="../desktop-consultation/Consultation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">stethoscope</span><span>تسجيل الكشف والروشتة</span></a>
+        <a href="../desktop-finance/Finance.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">payments</span><span>المالية</span></a>
+        <a href="../desktop-articles/Articles.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">article</span><span>المقالات</span></a>
+        <div class="mt-auto pt-3 border-t border-light-outline-variant flex flex-col gap-1">
+          <a href="../desktop-pharma/Pharma.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">medication</span><span>شركات الأدوية</span></a>
+          <a href="../desktop-analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">analytics</span><span>تحليل البيانات</span></a>
+        </div>
+      </nav>
+
+      <div class="mt-3 pt-3 border-t border-light-outline-variant">
+        <a href="../desktop-settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>الإعدادات</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">تحليل البيانات ومؤشرات العيادة</h1>
+          <p class="text-body-sm text-light-on-surface-variant">كل مؤشر موثق بمصدر بياناته (سجلات العيادة أو تكامل الصيدلية)</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="period-select" onchange="updatePeriod()" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-label-md">
+            <option value="month">آخر ٣٠ يومًا</option>
+            <option value="quarter">آخر ٩٠ يومًا</option>
+            <option value="week">آخر ٧ أيام</option>
+          </select>
+          <button type="button" onclick="togglePharmacy()" id="btn-pharmacy" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-label-md">معاينة: الصيدلية غير متصلة</button>
+        </div>
+      </header>
+
+      <main class="p-6 flex flex-col gap-6">
+        <!-- Core Clinic KPIs -->
+        <section class="grid grid-cols-4 gap-4">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+            <div class="text-label-md text-light-on-surface-variant">المرضى الجدد مقابل المترددين</div>
+            <div class="font-headline text-headline-lg text-light-primary tabular-nums mt-1" id="kpi-patients">312 / 488</div>
+            <div class="text-body-sm text-light-on-surface-variant mt-1">المصدر: سجلات العيادة</div>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+            <div class="text-label-md text-light-on-surface-variant">المواعيد المكتملة</div>
+            <div class="font-headline text-headline-lg text-success tabular-nums mt-1" id="kpi-completed">742</div>
+            <div class="text-body-sm text-light-on-surface-variant mt-1">المصدر: جدول الحجوزات</div>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+            <div class="text-label-md text-light-on-surface-variant">حالات عدم الحضور</div>
+            <div class="font-headline text-headline-lg text-light-error tabular-nums mt-1" id="kpi-noshow">58 (7.2%)</div>
+            <div class="text-body-sm text-light-on-surface-variant mt-1">المصدر: جدول الحجوزات</div>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+            <div class="text-label-md text-light-on-surface-variant">متوسط وقت الانتظار</div>
+            <div class="font-headline text-headline-lg text-warning tabular-nums mt-1" id="kpi-wait">18 دقيقة</div>
+            <div class="text-body-sm text-light-on-surface-variant mt-1">المصدر: طابور العيادة</div>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="grid grid-cols-12 gap-6">
+          <div class="col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm">التشخيصات الأكثر تسجيلًا</h2>
+              <span class="text-body-sm text-light-on-surface-variant">المصدر: روشتات وكشوفات العيادة</span>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span>ارتفاع ضغط الدم الأساسي</span><span class="tabular-nums font-semibold">٢١٤ حالة</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary w-4/5 rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span>السكري من النوع الثاني</span><span class="tabular-nums font-semibold">١٦٨ حالة</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary w-3/5 rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span>التهاب المعدة والارتجاع</span><span class="tabular-nums font-semibold">٩٦ حالة</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-light-secondary w-2/5 rounded-full"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm">الأدوية الأكثر وصفًا</h2>
+              <span class="text-body-sm text-light-on-surface-variant">المصدر: روشتات العيادة المعتمدة</span>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span>Concor 5 mg</span><span class="tabular-nums font-semibold">١٩٢ وصفة</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary w-3/4 rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span>Glucophage XR 1000</span><span class="tabular-nums font-semibold">١٥٤ وصفة</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary w-3/5 rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span>Controloc 40 mg</span><span class="tabular-nums font-semibold">٨٩ وصفة</span></div>
+                <div class="h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-light-secondary w-2/5 rounded-full"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pharmacy Integration Section (Unconnected by default, toggleable) -->
+        <section id="pharmacy-unconnected" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[24px]">link_off</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">بيانات الصرف والمبيعات (الصيدلية غير متصلة)</h2>
+              <p class="text-body-md text-light-on-surface-variant">لا تتوفر بيانات الصرف الفعلي أو المبيعات إلا عند ربط نظام الصيدلية. جميع الأرقام المعروضة أعلاه مصدرها روشتات العيادة فقط.</p>
+            </div>
+          </div>
+          <button type="button" onclick="togglePharmacy()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary text-label-md shrink-0">محاكاة ربط الصيدلية</button>
+        </section>
+
+        <section id="pharmacy-connected" class="hidden bg-light-surface-container-lowest border border-light-primary/30 rounded-md p-5 flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-sm text-light-primary">معدل الصرف الفعلي (المصدر: تكامل الصيدلية المتصلة)</h2>
+            <p class="text-body-md text-light-on-surface-variant">نسبة صرف الروشتات المعتمدة خلال ٤٨ ساعة: <strong>٨٧٪</strong></p>
+          </div>
+          <button type="button" onclick="togglePharmacy()" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-label-md">فصل الصيدلية</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let connected = false;
+    function togglePharmacy() {
+      connected = !connected;
+      document.getElementById('pharmacy-unconnected').classList.toggle('hidden', connected);
+      document.getElementById('pharmacy-connected').classList.toggle('hidden', !connected);
+      document.getElementById('btn-pharmacy').textContent = connected ? 'معاينة: الصيدلية متصلة' : 'معاينة: الصيدلية غير متصلة';
+    }
+    function updatePeriod() {
+      const p = document.getElementById('period-select').value;
+      if (p === 'week') {
+        document.getElementById('kpi-patients').textContent = '74 / 118';
+        document.getElementById('kpi-completed').textContent = '178';
+        document.getElementById('kpi-noshow').textContent = '11 (5.8%)';
+        document.getElementById('kpi-wait').textContent = '15 دقيقة';
+      } else if (p === 'quarter') {
+        document.getElementById('kpi-patients').textContent = '890 / 1,420';
+        document.getElementById('kpi-completed').textContent = '2,180';
+        document.getElementById('kpi-noshow').textContent = '164 (7.0%)';
+        document.getElementById('kpi-wait').textContent = '19 دقيقة';
+      } else {
+        document.getElementById('kpi-patients').textContent = '312 / 488';
+        document.getElementById('kpi-completed').textContent = '742';
+        document.getElementById('kpi-noshow').textContent = '58 (7.2%)';
+        document.getElementById('kpi-wait').textContent = '18 دقيقة';
+      }
+    }
+  </script>
+
+
+</body></html>

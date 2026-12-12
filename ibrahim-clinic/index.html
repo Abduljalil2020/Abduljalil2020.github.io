@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>شاشات نظام العيادة</title>
+<meta name="claude:search" content="معرض لشاشات تصميم نظام إدارة عيادة باللغة العربية، مقسمة حسب من يستخدمها: السكرتارية والدكتور على الكمبيوتر، المريض على الموبايل، وشاشة صالة الانتظار. كل شاشة لها معاينة مصغرة حية، والضغط عليها يفتحها كاملة وتفاعلية. Clinic management system UI prototype gallery, mobile-friendly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F6FA,#0f1426);--ink:light-dark(#111318,#eceef6);--mute:light-dark(#545a68,#a9afc2);
+--card:light-dark(#fff,#1a2140);--line:light-dark(#dfe2ec,#2b3456);
+--ind:#2B3A67;--lil:#DDD7FA;--lime:#E9F58D;--peach:#FBE3D6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--ind);color:#fff;padding:34px 0 0}
+header .wrap{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){header .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end}}
+.tag{display:inline-block;background:var(--lime);color:#111318;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(30px,6.4vw,50px);line-height:1.12;font-weight:700}
+.lead{color:#d9dcf0;font-size:17px;max-width:34em;margin:14px 0 18px}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none;font-size:14px}
+.how li{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 12px}
+.hero{border-radius:18px 18px 0 0;overflow:hidden;background:#fff;border:6px solid #3d4e85;border-bottom:0;cursor:pointer;position:relative}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500;min-height:40px;display:flex;align-items:center}
+section{padding:34px 0 8px;scroll-margin-top:64px}
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.2}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.grid.m{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:start;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(43,58,103,.16)}
+.card:focus-visible,nav a:focus-visible,.vb button:focus-visible,.vb a:focus-visible{outline:3px solid #7b6cf0;outline-offset:2px}
+.th{position:relative;overflow:hidden;background:#eceef4;border-bottom:1px solid var(--line)}
+.th iframe{position:absolute;top:0;right:0;border:0;transform-origin:top right;pointer-events:none;background:#fff}
+.th .ph{position:absolute;inset:0;display:grid;place-items:center;color:#8a90a2;font-size:13px}
+.m .th{margin:12px 12px 0;border-radius:22px;border:5px solid #1e2949}
+.tv .th{border:7px solid #1e2949;margin:12px;border-radius:10px}
+.cb{padding:12px 14px 14px}
+.cb h3{font-size:17px;font-weight:600;line-height:1.35}
+.cb p{margin:3px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+.open{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:#5a4fcf}
+@media(prefers-color-scheme:dark){.open{color:#b9b0ff}}
+:root[data-theme=dark] .open{color:#b9b0ff}:root[data-theme=light] .open{color:#5a4fcf}
+.note{background:var(--peach);color:#3B1E14;border-radius:16px;padding:16px 18px;margin:30px 0 40px;font-size:15px}
+.note b{font-family:"Readex Pro",sans-serif}
+footer{background:var(--ind);color:#cfd3ea;padding:22px 0;font-size:14px}
+/* viewer */
+#v{position:fixed;inset:0;z-index:20;background:#0d1224;display:none;flex-direction:column}
+#v.on{display:flex}
+.vb{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--ind);color:#fff}
+.vb h3{flex:1;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb button,.vb a{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;min-height:44px;min-width:44px;padding:0 12px;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:4px}
+.vb .x{font-size:22px}
+#vs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#vw{margin:0 auto;position:relative;overflow:hidden;background:#fff}
+#vf{border:0;position:absolute;top:0;right:0;transform-origin:top right;background:#fff}
+#vh{color:#aab0c8;font-size:13px;text-align:center;padding:6px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div>
+   <span class="tag">تصميم مبدئي للمراجعة</span>
+   <h1>شاشات نظام عيادة د. إبراهيم عبد الجليل</h1>
+   <p class="lead">دي كل الشاشات اللي اتصممت لحد دلوقتي، مقسمة حسب مين هيستخدمها. اضغط على أي شاشة تفتح كاملة وتقدر تتنقل جواها وتجرّب الزراير.</p>
+   <ul class="how"><li>١٨ شاشة</li><li>كمبيوتر العيادة: ١١</li><li>موبايل المريض: ٦</li><li>تليفزيون الانتظار: ١</li></ul>
+  </div>
+  <button class="hero th" id="hero" aria-label="افتح لوحة العيادة" data-w="1440" data-h="900"></button>
+ </div>
+</header>
+<nav aria-label="الأقسام"><div class="wrap" id="nv"></div></nav>
+<main class="wrap" id="mn"></main>
+<div class="wrap"><p class="note"><b>للمراجعة:</b> البيانات والأسماء اللي في الشاشات أمثلة للتجربة بس. شاشات الكمبيوتر والتليفزيون معمولة لشاشة كبيرة، فعلى الموبايل بتظهر مصغّرة على قد العرض، وتقدر تدوس «الحجم الحقيقي» وتحرّك الشاشة بصباعك.</p></div>
+<footer><div class="wrap">عيادة الدكتور إبراهيم عبد الجليل · نموذج أولي للتصميم</div></footer>
+
+<div id="v" role="dialog" aria-modal="true" aria-labelledby="vt">
+ <div class="vb">
+  <button class="x" id="vx" aria-label="رجوع">✕</button>
+  <h3 id="vt"></h3>
+  <button id="vz">الحجم الحقيقي</button>
+  <a id="vo" href="#" target="_blank" rel="noopener">فتح منفصل</a>
+ </div>
+ <div id="vh"></div>
+ <div id="vs"><div id="vw"><iframe id="vf" title="الشاشة"></iframe></div></div>
+</div>
+
+<script>
+{
+const D={w:1440,h:900},M={w:390,h:844},T={w:1920,h:1080};
+const G=[
+ {id:'secretary',t:'السكرتارية على الكمبيوتر',s:'استقبال المرضى، الحجز، الطابور والنداء.',bg:'#DDD7FA',fg:'#2B3A67',k:'d',
+  ic:'<path d="M4 5h16v10H4z M8 19h8 M12 15v4" />',items:[
+  ['dashboard','لوحة العيادة','ملخص اليوم بنظرة واحدة: عدد الكشوفات والدور والإيراد.','desktop-dashboard/Dashboard.html'],
+  ['appointments','الحجوزات','جدول المواعيد، حجز جديد وتسجيل وصول المريض.','desktop-appointments/Appointments.html'],
+  ['queue','طابور اليوم','ترتيب الدور والنداء على المريض اللي عليه الدور.','desktop-queue/Queue.html'],
+  ['emergency','إضافة طوارئ','إدخال حالة عاجلة وتقديمها في الدور.','desktop-emergency/Emergency.html'],
+  ['pharma','شركات الأدوية','متابعة الشركات والمندوبين ومواعيد زياراتهم.','desktop-pharma/Pharma.html']]},
+ {id:'doctor',t:'الدكتور على الكمبيوتر',s:'الكشف والروشتة وملف المريض والحسابات.',bg:'#E9F58D',fg:'#262D08',k:'d',
+  ic:'<path d="M7 3v6a5 5 0 0 0 10 0V3 M12 14v3a4 4 0 0 0 8 0v-2" /><circle cx="20" cy="13" r="2"/>',items:[
+  ['consultation','الكشف وكتابة الروشتة','التشخيص واختيار الأدوية والجرعات واعتماد الروشتة.','desktop-consultation/Consultation.html'],
+  ['patients','ملف المريض','التاريخ المرضي والزيارات السابقة والتحاليل.','desktop-patients/Patients.html'],
+  ['finance','المالية','الإيرادات والمصروفات وخزينة العيادة.','desktop-finance/Finance.html'],
+  ['analytics','تحليل البيانات','أرقام الأداء وأكثر التشخيصات وعدد الزيارات.','desktop-analytics/Analytics.html'],
+  ['articles','المقالات الطبية','كتابة مقالات توعية تظهر للمرضى على الموبايل.','desktop-articles/Articles.html'],
+  ['settings','الإعدادات والمظهر','اختيار شكل البرنامج وألوانه وشاشة البداية.','desktop-settings/Settings.html']]},
+ {id:'patient',t:'المريض على الموبايل',s:'تطبيق المريض: يحجز ويتابع دوره ويشوف روشتته.',bg:'#FBE3D6',fg:'#3B1E14',k:'m',
+  ic:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',items:[
+  ['m-home','الرئيسية','موعده الجاي وأزرار سريعة للحجز والمتابعة.','mobile-home/Home.html'],
+  ['m-book','احجز موعد','يختار نوع الكشف واليوم والفترة.','mobile-book/Book.html'],
+  ['m-queue','متابعة الدور','رقم تذكرته والوقت المتوقع لحد ما يدخل.','mobile-queue/QueueTracker.html'],
+  ['m-appointments','حجوزاتي','مواعيده الجاية وزياراته اللي فاتت.','mobile-appointments/MyAppointments.html'],
+  ['m-prescriptions','روشتاتي','الروشتات اللي الدكتور اعتمدها بالجرعات.','mobile-prescriptions/Prescriptions.html'],
+  ['m-articles','المقالات','نصائح وإرشادات الدكتور للمرضى.','mobile-articles/PatientArticles.html']]},
+ {id:'tv',t:'شاشة صالة الانتظار',s:'تليفزيون في الصالة يعرض الدور الحالي واللي بعده.',bg:'#2B3A67',fg:'#E9F58D',k:'t',
+  ic:'<rect x="2.5" y="4" width="19" height="12" rx="1.5"/><path d="M8 20h8"/>',items:[
+  ['tv','شاشة الانتظار','رقم المريض اللي جوه والأدوار الجاية بخط كبير.','tv-display/WaitingRoomTV.html']]}
+];
+const sz=k=>k==='m'?M:k==='t'?T:D;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all={};
+document.getElementById('nv').innerHTML=G.map(g=>`<a href="#${g.id}">${esc(g.t)}</a>`).join('');
+document.getElementById('mn').innerHTML=G.map(g=>{const z=sz(g.k);return `<section id="${g.id}">
+ <div class="sh"><span class="ic" style="background:${g.bg};color:${g.fg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${g.ic}</svg></span><h2>${esc(g.t)}</h2></div>
+ <p class="sub">${esc(g.s)} (${g.items.length} ${g.items.length>2?'شاشات':'شاشة'})</p>
+ <div class="grid ${g.k==='m'?'m':g.k==='t'?'tv':''}">${g.items.map(([id,t,d,u])=>{all[id]={t,u,k:g.k};return `<button class="card" data-id="${id}">
+  <div class="th" data-w="${z.w}" data-h="${z.h}" data-u="${u}"><span class="ph">جاري التحميل…</span></div>
+  <div class="cb"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="open">افتح الشاشة ←</span></div></button>`}).join('')}</div></section>`}).join('');
+
+const hero=document.getElementById('hero');hero.dataset.u='desktop-dashboard/Dashboard.html';
+const fit=el=>{const w=+el.dataset.w,h=+el.dataset.h,s=el.clientWidth/w;el.style.height=Math.round(h*s)+'px';const f=el.querySelector('iframe');if(f)f.style.transform=`scale(${s})`};
+const ths=[...document.querySelectorAll('.th')];
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+ths.forEach(el=>{fit(el);ro.observe(el)});
+const load=el=>{if(el.querySelector('iframe'))return;const f=document.createElement('iframe');f.src=el.dataset.u;f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.width=el.dataset.w;f.height=el.dataset.h;f.style.width=el.dataset.w+'px';f.style.height=el.dataset.h+'px';f.onload=()=>{const p=el.querySelector('.ph');if(p)p.remove()};el.appendChild(f);fit(el)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);io.unobserve(e.target)}}),{rootMargin:'300px'});
+ths.forEach(el=>io.observe(el));
+
+const V=document.getElementById('v'),vf=document.getElementById('vf'),vw=document.getElementById('vw'),vs=document.getElementById('vs'),vz=document.getElementById('vz'),vh=document.getElementById('vh');
+let cur=null,real=false;
+const lay=()=>{if(!cur)return;const z=sz(cur.k);let h=z.h;try{const d=vf.contentDocument;h=Math.max(z.h,d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0)}catch(e){}
+ const s=real?1:Math.min(1,vs.clientWidth/z.w);vf.style.width=z.w+'px';vf.style.height=h+'px';vf.style.transform=`scale(${s})`;vw.style.width=Math.round(z.w*s)+'px';vw.style.height=Math.round(h*s)+'px'};
+const open=id=>{const c=all[id];if(!c)return;cur=c;real=false;const z=sz(c.k);
+ document.getElementById('vt').textContent=c.t;document.getElementById('vo').href=c.u;
+ vz.style.display=z.w>vs.clientWidth||z.w>innerWidth?'':'none';vz.textContent='الحجم الحقيقي';
+ vh.textContent=c.k==='m'?'':'شاشة كمبيوتر ظاهرة مصغّرة على قد شاشتك';
+ vf.src=c.u;V.classList.add('on');document.body.style.overflow='hidden';lay();if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)};
+const close=()=>{V.classList.remove('on');document.body.style.overflow='';vf.src='about:blank';const id=cur&&Object.keys(all).find(k=>all[k]===cur);cur=null;history.replaceState(null,'',location.pathname);const b=id&&document.querySelector(`.card[data-id="${id}"]`);if(b)b.focus()};
+vf.addEventListener('load',()=>{lay();setTimeout(lay,600);setTimeout(lay,1800)});
+vz.onclick=()=>{real=!real;vz.textContent=real?'على قد الشاشة':'الحجم الحقيقي';vh.textContent=real?'حرّك الشاشة بصباعك يمين وشمال':'شاشة كمبيوتر ظاهرة مصغّرة على قد شاشتك';lay()};
+document.getElementById('vx').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+const vro=new ResizeObserver(lay);vro.observe(vs);
+document.getElementById('mn').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
+hero.onclick=()=>open('dashboard');
+const fromHash=()=>{const h=location.hash.slice(1);if(all[h])open(h)};
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>

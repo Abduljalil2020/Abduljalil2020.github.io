@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>روشتاتي — تطبيق المريض</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../theme/themes.js"></script>
+  <script src="../theme/engine.js"></script>
+  <link rel="stylesheet" href="../theme/base.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div id="screen-shell" class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="anim-enter bg-gradient-to-bl from-light-tertiary-container via-light-primary-container to-light-secondary-container px-5 py-5 rounded-b-xl flex items-center justify-between">
+      <div>
+        <h1 class="font-headline text-headline-md">روشتاتي المعتمدة</h1>
+        <p class="text-body-sm text-light-on-surface-variant" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</p>
+      </div>
+    </header>
+
+    <main class="p-4 flex flex-col gap-4">
+      <div id="rx-list-view" class="anim-enter anim-d1 flex flex-col gap-3">
+        <button type="button" onclick="openRxDetail()" class="text-right bg-light-surface-container-lowest border border-light-primary/30 rounded-xl p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-title-md text-light-primary">روشتة اليوم — ٩ ديسمبر ٢٠٢٦</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">معتمدة</span>
+          </div>
+          <div class="text-body-sm text-light-on-surface-variant">ارتفاع ضغط الدم الأساسي • دوائين</div>
+          <div class="text-label-md text-light-primary">اضغط لعرض التفاصيل والجرعات ←</div>
+        </button>
+
+        <button type="button" onclick="openRxDetail()" class="text-right bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-title-md">٢٨ نوفمبر ٢٠٢٦</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">معتمدة</span>
+          </div>
+          <div class="text-body-sm text-light-on-surface-variant">متابعة ضغط وسكر • د. إبراهيم عبد الجليل</div>
+        </button>
+      </div>
+
+      <div id="rx-detail-view" class="hidden anim-enter flex flex-col gap-4">
+        <button type="button" onclick="closeRxDetail()" class="self-start inline-flex items-center gap-1 text-label-md text-light-primary">
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          <span>العودة لقائمة الروشتات</span>
+        </button>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+          <div class="border-b border-light-outline-variant pb-3">
+            <div class="font-headline text-headline-sm text-light-primary" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</div>
+            <div class="text-body-sm text-light-on-surface-variant">٩ ديسمبر ٢٠٢٦ • التشخيص: ارتفاع ضغط الدم الأساسي</div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+            <div class="font-headline text-title-md">Concor 5 mg</div>
+            <div class="text-body-md">قرص واحد • مرة يوميًا • لمدة ٣٠ يومًا</div>
+            <div class="text-body-sm text-light-primary">التعليمات: صباحًا قبل الإفطار بانتظام</div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+            <div class="font-headline text-title-md">Glucophage XR 1000 mg</div>
+            <div class="text-body-md">قرص واحد • مساءً • لمدة ٣٠ يومًا</div>
+            <div class="text-body-sm text-light-primary">التعليمات: بعد وجبة العشاء مباشرة</div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-light-secondary-container text-light-on-secondary-container text-body-sm">
+            موعد المتابعة: بعد ٣ أسابيع مع قياس ضغط منزلي.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="fixed bottom-4 inset-x-4 max-w-[358px] mx-auto bg-light-primary text-light-on-primary rounded-full p-1.5 flex items-center justify-between z-40 shadow-lg" aria-label="التنقل السفلي">
+      <a href="../mobile-home/Home.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="الرئيسية"><span class="material-symbols-outlined text-[20px]">home</span></a>
+      <a href="../mobile-appointments/MyAppointments.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="حجوزاتي"><span class="material-symbols-outlined text-[20px]">event_note</span></a>
+      <a href="../mobile-queue/QueueTracker.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="الدور"><span class="material-symbols-outlined text-[20px]">confirmation_number</span></a>
+      <a href="../mobile-prescriptions/Prescriptions.html" class="h-10 px-3.5 rounded-full bg-light-surface-container-lowest text-light-primary flex items-center gap-1.5 font-label text-label-md"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">prescriptions</span><span>روشتاتي</span></a>
+      <a href="../mobile-articles/PatientArticles.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="المقالات"><span class="material-symbols-outlined text-[20px]">article</span></a>
+    </nav>
+  </div>
+
+  <script>
+    function openRxDetail() {
+      document.getElementById('rx-list-view').classList.add('hidden');
+      document.getElementById('rx-detail-view').classList.remove('hidden');
+    }
+    function closeRxDetail() {
+      document.getElementById('rx-detail-view').classList.add('hidden');
+      document.getElementById('rx-list-view').classList.remove('hidden');
+    }
+    document.querySelectorAll('a[href$=".html"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+        e.preventDefault();
+        document.getElementById('screen-shell').classList.add('screen-exit');
+        setTimeout(() => { window.location.href = href; }, 140);
+      });
+    });
+  </script>
+
+
+</body></html>

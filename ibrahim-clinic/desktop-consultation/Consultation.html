@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الكشف وكتابة روشتة — عيادة الدكتور إبراهيم عبد الجليل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../theme/themes.js"></script>
+  <script src="../theme/engine.js"></script>
+  <link rel="stylesheet" href="../theme/base.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-3 px-2 py-3 mb-4 border-b border-light-outline-variant">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">local_hospital</span></div>
+        <div class="min-w-0">
+          <div class="font-headline text-label-lg text-light-on-surface leading-snug" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</div>
+          <div class="text-body-sm text-light-on-surface-variant">الباطنة العامة والقلب</div>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-1 flex-1" aria-label="القائمة الرئيسية">
+        <a href="../desktop-dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>لوحة العيادة</span></a>
+        <a href="../desktop-appointments/Appointments.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>الحجوزات</span></a>
+        <a href="../desktop-queue/Queue.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">groups</span><span>طابور اليوم</span></a>
+        <a href="../desktop-emergency/Emergency.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-error hover:bg-light-error-container/40 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">emergency</span><span>إضافة طوارئ</span></a>
+        <a href="../desktop-patients/Patients.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">folder_shared</span><span>ملف المريض</span></a>
+        <a href="../desktop-consultation/Consultation.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">stethoscope</span><span>تسجيل الكشف والروشتة</span></a>
+        <a href="../desktop-finance/Finance.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">payments</span><span>المالية</span></a>
+        <a href="../desktop-articles/Articles.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">article</span><span>المقالات</span></a>
+        <div class="mt-auto pt-3 border-t border-light-outline-variant flex flex-col gap-1">
+          <a href="../desktop-pharma/Pharma.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">medication</span><span>شركات الأدوية</span></a>
+          <a href="../desktop-analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">analytics</span><span>تحليل البيانات</span></a>
+        </div>
+      </nav>
+
+      <div class="mt-3 pt-3 border-t border-light-outline-variant">
+        <a href="../desktop-settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>الإعدادات</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">تسجيل الكشف وكتابة الروشتة</h1>
+          <p class="text-body-sm text-light-on-surface-variant">المريض: أحمد محمود عبد الرحمن (#104) • حساسية: البنسلين</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="saveDraft()" class="px-4 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant text-label-lg">حفظ مسودة</button>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-label-lg">
+            <span class="material-symbols-outlined text-[18px]">print</span>
+            <span>طباعة</span>
+          </button>
+          <button type="button" onclick="approveRx()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded bg-light-primary text-light-on-primary text-label-lg hover:bg-light-secondary">
+            <span class="material-symbols-outlined text-[18px]">verified</span>
+            <span>اعتماد الروشتة</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-6 grid grid-cols-12 gap-6 items-start">
+        <!-- Clinical Notes & Diagnosis (5 cols) -->
+        <section class="col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm">بيانات الكشف والتشخيص</h2>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md">التشخيص الطبي</span>
+            <input type="text" value="ارتفاع ضغط الدم الأساسي — متابعة دورية" class="w-full rounded border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md">ملاحظات الكشف والفحص السريري</span>
+            <textarea rows="4" class="w-full rounded border border-light-outline-variant px-3 py-2 text-body-md">الضغط ١٣٠/٨٥ مم زئبق، النبض ٧٦/دقيقة منتظم. لا توجد شكاوى صدرية جديدة. الالتزام بالعلاج والنظام الغذائي قليل الملح.</textarea>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md">موعد المتابعة المقترح</span>
+            <input type="text" value="بعد ٣ أسابيع — مع قياس ضغط منزلي" class="w-full rounded border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+        </section>
+
+        <!-- Prescription Builder (7 cols) -->
+        <section class="col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm">كتابة الروشتة الطبية</h2>
+            <button type="button" onclick="addMedRow()" class="px-3 py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container text-label-md">+ إضافة دواء</button>
+          </div>
+
+          <div id="rx-list" class="flex flex-col gap-3">
+            <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant grid grid-cols-12 gap-3">
+              <div class="col-span-5">
+                <label class="text-label-sm text-light-on-surface-variant">اسم الدواء</label>
+                <input type="text" value="Concor 5 mg" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md font-medium">
+              </div>
+              <div class="col-span-2">
+                <label class="text-label-sm text-light-on-surface-variant">الجرعة</label>
+                <input type="text" value="قرص واحد" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md">
+              </div>
+              <div class="col-span-2">
+                <label class="text-label-sm text-light-on-surface-variant">التكرار</label>
+                <input type="text" value="مرة يوميًا" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md">
+              </div>
+              <div class="col-span-3">
+                <label class="text-label-sm text-light-on-surface-variant">المدة</label>
+                <input type="text" value="٣٠ يومًا" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md">
+              </div>
+              <div class="col-span-12">
+                <label class="text-label-sm text-light-on-surface-variant">التعليمات للمريض</label>
+                <input type="text" value="صباحًا قبل الإفطار بانتظام" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-sm">
+              </div>
+            </div>
+
+            <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant grid grid-cols-12 gap-3">
+              <div class="col-span-5">
+                <label class="text-label-sm text-light-on-surface-variant">اسم الدواء</label>
+                <input type="text" value="Glucophage XR 1000 mg" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md font-medium">
+              </div>
+              <div class="col-span-2">
+                <label class="text-label-sm text-light-on-surface-variant">الجرعة</label>
+                <input type="text" value="قرص واحد" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md">
+              </div>
+              <div class="col-span-2">
+                <label class="text-label-sm text-light-on-surface-variant">التكرار</label>
+                <input type="text" value="مساءً" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md">
+              </div>
+              <div class="col-span-3">
+                <label class="text-label-sm text-light-on-surface-variant">المدة</label>
+                <input type="text" value="٣٠ يومًا" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md">
+              </div>
+              <div class="col-span-12">
+                <label class="text-label-sm text-light-on-surface-variant">التعليمات للمريض</label>
+                <input type="text" value="بعد وجبة العشاء مباشرة" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-sm">
+              </div>
+            </div>
+          </div>
+
+          <div id="rx-status-banner" class="hidden p-4 rounded bg-success-container text-on-success-container flex items-center justify-between">
+            <span id="rx-status-text" class="text-body-md font-medium">تم اعتماد الروشتة وإرسالها فورًا إلى تطبيق المريض.</span>
+            <a href="../mobile-prescriptions/Prescriptions.html" class="underline font-semibold text-label-md">عرضها في تطبيق المريض</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function saveDraft() {
+      const b = document.getElementById('rx-status-banner');
+      b.className = 'p-4 rounded bg-warning-container text-on-warning-container flex items-center justify-between';
+      document.getElementById('rx-status-text').textContent = 'تم حفظ الكشف والروشتة كمسودة داخلية — لم تُرسل للمريض بعد.';
+    }
+    function approveRx() {
+      const b = document.getElementById('rx-status-banner');
+      b.className = 'p-4 rounded bg-success-container text-on-success-container flex items-center justify-between';
+      document.getElementById('rx-status-text').textContent = 'تم اعتماد الروشتة وإرسالها فورًا إلى تطبيق المريض.';
+      try { localStorage.setItem('rxApproved', 'true'); } catch (e) {}
+    }
+    function addMedRow() {
+      const div = document.createElement('div');
+      div.className = 'p-4 rounded bg-light-surface-container-low border border-light-outline-variant grid grid-cols-12 gap-3';
+      div.innerHTML = `<div class="col-span-5"><label class="text-label-sm text-light-on-surface-variant">اسم الدواء</label><input type="text" placeholder="اسم الدواء والتركيز" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md"></div><div class="col-span-2"><label class="text-label-sm text-light-on-surface-variant">الجرعة</label><input type="text" placeholder="قرص" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md"></div><div class="col-span-2"><label class="text-label-sm text-light-on-surface-variant">التكرار</label><input type="text" placeholder="مرتين" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md"></div><div class="col-span-3"><label class="text-label-sm text-light-on-surface-variant">المدة</label><input type="text" placeholder="٧ أيام" class="w-full mt-1 rounded border border-light-outline-variant px-3 py-1.5 text-body-md"></div>`;
+      document.getElementById('rx-list').appendChild(div);
+    }
+  </script>
+
+
+</body></html>

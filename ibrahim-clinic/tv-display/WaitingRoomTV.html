@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شاشة الانتظار — عيادة الدكتور إبراهيم عبد الجليل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../theme/themes.js"></script>
+  <script src="../theme/engine.js"></script>
+  <link rel="stylesheet" href="../theme/base.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col justify-between gap-6 bg-light-surface p-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Clinic Bar -->
+    <header class="flex items-center justify-between border-b border-light-outline-variant pb-5">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]">local_hospital</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</h1>
+          <p class="text-body-lg text-light-on-surface-variant">مرحبًا بكم — نرجو متابعة رقم التذكرة على الشاشة</p>
+        </div>
+      </div>
+      <div class="text-left">
+        <div class="font-headline text-headline-md text-light-primary tabular-nums">٠٥:١٨ م</div>
+        <div class="text-body-md text-light-on-surface-variant">الأربعاء ٩ ديسمبر ٢٠٢٦</div>
+      </div>
+    </header>
+
+    <!-- Main 16:9 Split Content -->
+    <main class="grid grid-cols-12 gap-8 items-stretch flex-1">
+      <!-- Dominant Now Serving Card (7 cols) -->
+      <section class="col-span-7 bg-light-primary text-light-on-primary rounded-xl p-10 flex flex-col justify-between shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-display-lg">الدور الآن</span>
+          <span class="px-5 py-2 rounded-full bg-gradient-to-l from-light-tertiary via-light-primary-container to-light-secondary-container text-light-on-surface font-headline text-headline-md" id="tv-room">غرفة الكشف ١</span>
+        </div>
+
+        <div class="my-auto py-6 text-center">
+          <div class="font-mono text-display-xl tabular-nums tracking-tight" id="tv-ticket">#104</div>
+          <div class="font-headline text-display-lg mt-3" id="tv-name">أحمد م.</div>
+        </div>
+
+        <div class="text-body-lg opacity-90 text-center">يرجى التوجه إلى غرفة الكشف عند سماع النداء</div>
+      </section>
+
+      <!-- Next in Queue Column (5 cols) -->
+      <section class="col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-7 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-lg text-light-on-surface border-b border-light-outline-variant pb-3">الأدوار التالية</h2>
+        <div id="tv-next-list" class="flex flex-col gap-3 flex-1">
+          <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-headline-lg text-light-primary tabular-nums">#105</span>
+            <span class="font-headline text-headline-md text-light-on-surface">ندى ح.</span>
+            <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container text-label-lg">في الانتظار</span>
+          </div>
+          <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-headline-lg text-light-primary tabular-nums">#106</span>
+            <span class="font-headline text-headline-md text-light-on-surface">خالد ف.</span>
+            <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container text-label-lg">في الانتظار</span>
+          </div>
+          <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-headline-lg text-light-primary tabular-nums">#107</span>
+            <span class="font-headline text-headline-md text-light-on-surface">سعاد ع.</span>
+            <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container text-label-lg">في الانتظار</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Privacy Notice & Demo Switcher -->
+    <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant text-body-sm text-light-on-surface-variant">
+      <span>يُعرض الاسم الأول والحرف الأول من اسم العائلة فقط حفاظًا على خصوصية المرضى</span>
+      <div class="flex gap-2">
+        <button type="button" onclick="tvCallNext()" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-label-sm">محاكاة: نداء التالي (#105)</button>
+        <button type="button" onclick="tvUrgentCall()" class="px-3 py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container text-label-sm">محاكاة: نداء حالة عاجلة (#108)</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function tvCallNext() {
+      document.getElementById('tv-ticket').textContent = '#105';
+      document.getElementById('tv-name').textContent = 'ندى ح.';
+    }
+    function tvUrgentCall() {
+      document.getElementById('tv-ticket').textContent = '#108';
+      document.getElementById('tv-name').textContent = 'عادل م.';
+    }
+    try {
+      const saved = localStorage.getItem('clinicName');
+      if (saved) document.querySelectorAll('[data-clinic-name]').forEach(el => el.textContent = saved);
+    } catch (e) {}
+  </script>
+
+
+</body></html>

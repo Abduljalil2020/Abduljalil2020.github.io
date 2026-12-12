@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حجوزاتي — تطبيق المريض</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../theme/themes.js"></script>
+  <script src="../theme/engine.js"></script>
+  <link rel="stylesheet" href="../theme/base.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div id="screen-shell" class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="anim-enter bg-gradient-to-bl from-light-tertiary-container via-light-primary-container to-light-secondary-container px-5 py-5 rounded-b-xl">
+      <h1 class="font-headline text-headline-md">حجوزاتي</h1>
+      <p class="text-body-sm text-light-on-surface-variant" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</p>
+    </header>
+
+    <main class="p-4 flex flex-col gap-4">
+      <h2 class="anim-enter anim-d1 font-headline text-title-md text-light-on-surface">المواعيد القادمة</h2>
+      <article class="anim-enter anim-d1 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-md">الأربعاء ٩ ديسمبر • ٠٦:١٥ م</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">مؤكد</span>
+        </div>
+        <div class="text-body-sm text-light-on-surface-variant">كشف باطنة جديد • عيادة الدكتور إبراهيم عبد الجليل</div>
+        <div class="flex gap-2 pt-2 border-t border-light-outline-variant">
+          <a href="../mobile-book/Book.html" class="flex-1 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-center text-label-md">تعديل الموعد</a>
+          <button type="button" onclick="this.closest(&#39;article&#39;).remove()" class="flex-1 py-2 rounded-full text-light-error border border-light-error/30 text-center text-label-md">إلغاء الحجز</button>
+        </div>
+      </article>
+
+      <h2 class="anim-enter anim-d2 font-headline text-title-md text-light-on-surface mt-2">الزيارات السابقة</h2>
+      <article class="anim-enter anim-d2 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-body-md">٢٨ نوفمبر ٢٠٢٦</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">مكتملة</span>
+        </div>
+        <div class="text-body-sm text-light-on-surface-variant">متابعة ضغط الدم • تم إصدار روشتة</div>
+        <a href="../mobile-prescriptions/Prescriptions.html" class="text-label-md text-light-primary underline self-start">عرض الروشتة</a>
+      </article>
+    </main>
+
+    <nav class="fixed bottom-4 inset-x-4 max-w-[358px] mx-auto bg-light-primary text-light-on-primary rounded-full p-1.5 flex items-center justify-between z-40 shadow-lg" aria-label="التنقل السفلي">
+      <a href="../mobile-home/Home.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="الرئيسية"><span class="material-symbols-outlined text-[20px]">home</span></a>
+      <a href="../mobile-appointments/MyAppointments.html" class="h-10 px-3.5 rounded-full bg-light-surface-container-lowest text-light-primary flex items-center gap-1.5 font-label text-label-md"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">event_note</span><span>حجوزاتي</span></a>
+      <a href="../mobile-queue/QueueTracker.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="الدور"><span class="material-symbols-outlined text-[20px]">confirmation_number</span></a>
+      <a href="../mobile-prescriptions/Prescriptions.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="روشتاتي"><span class="material-symbols-outlined text-[20px]">prescriptions</span></a>
+      <a href="../mobile-articles/PatientArticles.html" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-primary/75 hover:text-light-on-primary transition-colors duration-state-change" aria-label="المقالات"><span class="material-symbols-outlined text-[20px]">article</span></a>
+    </nav>
+  </div>
+  <script>
+    document.querySelectorAll('a[href$=".html"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+        e.preventDefault();
+        document.getElementById('screen-shell').classList.add('screen-exit');
+        setTimeout(() => { window.location.href = href; }, 140);
+      });
+    });
+  </script>
+
+
+</body></html>

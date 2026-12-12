@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>احجز موعد — تطبيق المريض</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../theme/themes.js"></script>
+  <script src="../theme/engine.js"></script>
+  <link rel="stylesheet" href="../theme/base.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="anim-enter min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="bg-gradient-to-bl from-light-tertiary-container via-light-primary-container to-light-secondary-container px-4 py-4 flex items-center gap-3 rounded-b-xl">
+      <a href="../mobile-home/Home.html" class="w-10 h-10 rounded-full bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface shadow-sm">
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-headline-sm">احجز موعد</h1>
+        <p class="text-body-sm text-light-on-surface-variant" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</p>
+      </div>
+    </header>
+
+    <main class="p-4 flex flex-col gap-4 flex-1">
+      <!-- Step 1: Selection -->
+      <div id="step-select" class="flex flex-col gap-4 flex-1">
+        <section class="flex flex-col gap-2">
+          <h2 class="font-headline text-title-md">١. نوع الزيارة</h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="pickType(this, &#39;كشف باطنة جديد (400 ج.م)&#39;)" class="p-3.5 rounded-lg bg-light-primary text-light-on-primary text-right">
+              <div class="font-semibold text-body-md">كشف جديد</div>
+              <div class="text-body-sm opacity-80 tabular-nums">400 ج.م</div>
+            </button>
+            <button type="button" onclick="pickType(this, &#39;استشارة متابعة (200 ج.م)&#39;)" class="p-3.5 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-right">
+              <div class="font-semibold text-body-md">استشارة متابعة</div>
+              <div class="text-body-sm text-light-on-surface-variant tabular-nums">200 ج.م</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Pastel Slot Picker Card (Inspired by Reference "Pick a slot") -->
+        <section class="bg-gradient-to-br from-light-secondary-container via-light-primary-container to-light-tertiary-container rounded-xl p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-md tabular-nums">400 ج.م</span>
+            <span class="text-body-sm text-light-on-surface-variant">ديسمبر ٢٠٢٦</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="font-headline text-title-md">٢. اختر التاريخ والوقت</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" class="py-2.5 rounded-full bg-light-primary text-light-on-primary text-center text-label-md">اليوم ٩/١٢</button>
+              <button type="button" class="py-2.5 rounded-full bg-light-surface-container-lowest/80 text-light-on-surface text-center text-label-md">غدًا ١٠/١٢</button>
+              <button type="button" class="py-2.5 rounded-full bg-light-surface-container-lowest/80 text-light-on-surface text-center text-label-md">السبت ١٢/١٢</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="pickTime(&#39;٠٦:١٥ م&#39;)" class="py-2.5 rounded-full bg-light-tertiary text-light-on-tertiary font-mono font-semibold text-label-md tabular-nums shadow-sm">٠٦:١٥ م</button>
+            <button type="button" onclick="pickTime(&#39;٠٦:٤٥ م&#39;)" class="py-2.5 rounded-full bg-light-surface-container-lowest/80 font-mono text-label-md tabular-nums">٠٦:٤٥ م</button>
+            <button type="button" onclick="pickTime(&#39;٠٧:٠٠ م&#39;)" class="py-2.5 rounded-full bg-light-surface-container-lowest/80 font-mono text-label-md tabular-nums">٠٧:٠٠ م</button>
+          </div>
+        </section>
+
+        <button type="button" onclick="goReview()" class="mt-auto w-full py-3.5 px-5 rounded-full bg-light-primary text-light-on-primary font-headline text-title-md flex items-center justify-between">
+          <span>مراجعة الحجز</span>
+          <span class="px-3 py-1 rounded-full bg-light-tertiary text-light-on-tertiary text-label-md tabular-nums">400 ج.م</span>
+        </button>
+      </div>
+
+      <!-- Step 2: Review & Confirmation -->
+      <div id="step-review" class="hidden flex flex-col gap-4 flex-1">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+          <h2 class="font-headline text-headline-sm">مراجعة تفاصيل الموعد</h2>
+          <div class="flex justify-between text-body-md border-b border-light-outline-variant pb-2">
+            <span class="text-light-on-surface-variant">العيادة</span>
+            <span class="font-medium" data-clinic-name>عيادة الدكتور إبراهيم عبد الجليل</span>
+          </div>
+          <div class="flex justify-between text-body-md border-b border-light-outline-variant pb-2">
+            <span class="text-light-on-surface-variant">نوع الزيارة</span>
+            <span class="font-medium" id="rev-type">كشف باطنة جديد (400 ج.م)</span>
+          </div>
+          <div class="flex justify-between text-body-md">
+            <span class="text-light-on-surface-variant">الموعد المختار</span>
+            <span class="font-medium tabular-nums" id="rev-time">اليوم ٩ ديسمبر • ٠٦:١٥ م</span>
+          </div>
+        </div>
+
+        <div id="slot-error" class="hidden p-4 rounded-lg bg-light-error-container text-light-on-error-container border border-light-error/30 flex flex-col gap-2">
+          <div class="font-headline text-label-lg flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[20px]">event_busy</span>
+            <span>عذرًا، الموعد لم يعد متاحًا</span>
+          </div>
+          <p class="text-body-sm">تم حجز موعد ٠٦:١٥ م قبل إتمام التأكيد مباشرة. اختر وقتًا بديلًا:</p>
+          <button type="button" onclick="pickAltSlot(&#39;٠٦:٤٥ م&#39;)" class="self-start px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface text-label-md">اختيار ٠٦:٤٥ م</button>
+        </div>
+
+        <div id="book-success" class="hidden p-4 rounded-lg bg-success-container text-on-success-container flex flex-col gap-2">
+          <div class="font-headline text-headline-sm">تم تأكيد حجزك بنجاح!</div>
+          <p class="text-body-sm">ظهر حجزك الآن لدى استقبال العيادة. عند وصولك اضغط «تسجيل الوصول» لمتابعة دورك.</p>
+          <a href="../mobile-appointments/MyAppointments.html" class="self-start mt-1 px-4 py-2 rounded-full bg-light-primary text-light-on-primary text-label-md">عرض حجوزاتي</a>
+        </div>
+
+        <div class="mt-auto flex flex-col gap-2.5">
+          <button type="button" onclick="confirmBooking()" class="w-full py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">تأكيد الحجز</button>
+          <button type="button" onclick="simulateTaken()" class="w-full py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-md">محاكاة: الموعد أصبح غير متاح قبل التأكيد</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let chosenTime = '٠٦:١٥ م';
+    function pickType(btn, label) { document.getElementById('rev-type').textContent = label; }
+    function pickTime(t) { chosenTime = t; }
+    function goReview() {
+      document.getElementById('rev-time').textContent = 'اليوم ٩ ديسمبر • ' + chosenTime;
+      document.getElementById('step-select').classList.add('hidden');
+      document.getElementById('step-review').classList.remove('hidden');
+    }
+    function simulateTaken() {
+      document.getElementById('slot-error').classList.remove('hidden');
+      document.getElementById('book-success').classList.add('hidden');
+    }
+    function pickAltSlot(t) {
+      chosenTime = t;
+      document.getElementById('rev-time').textContent = 'اليوم ٩ ديسمبر • ' + t;
+      document.getElementById('slot-error').classList.add('hidden');
+    }
+    function confirmBooking() {
+      document.getElementById('slot-error').classList.add('hidden');
+      document.getElementById('book-success').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

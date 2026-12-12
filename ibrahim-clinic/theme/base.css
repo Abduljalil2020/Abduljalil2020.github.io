@@ -1,0 +1,481 @@
+/* Shared base styles across all clinic screens. */
+
+@view-transition {
+  navigation: auto;
+}
+
+.material-symbols-outlined {
+  font-family: var(--icon-font, 'Material Symbols Outlined'), 'Material Symbols Outlined', 'Material Symbols Rounded', 'Material Symbols Sharp' !important;
+  font-variation-settings: 'FILL' var(--icon-fill, 0), 'wght' var(--icon-wght, 400), 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--m-dist, 10px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-enter {
+  animation: screenEnter var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+.anim-d1 {
+  animation-delay: calc(var(--m-stagger, 45ms) * 1);
+}
+
+.anim-d2 {
+  animation-delay: calc(var(--m-stagger, 45ms) * 2);
+}
+
+.anim-d3 {
+  animation-delay: calc(var(--m-stagger, 45ms) * 3);
+}
+
+.screen-exit {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--m-exit-dur, 150ms) var(--m-exit-ease, ease-in),
+              transform var(--m-exit-dur, 150ms) var(--m-exit-ease, ease-in);
+}
+
+html[data-motion="none"] .anim-enter {
+  animation: none !important;
+}
+
+html[data-motion="none"] .screen-exit {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-enter {
+    animation: none !important;
+  }
+  .screen-exit {
+    transition: none !important;
+  }
+}
+
+/* Floating quick theme review switcher (hidden when clinicReviewMode === "0") */
+.clinic-review-widget {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 90;
+  font-family: var(--font-body);
+}
+
+@media (max-width: 639px) {
+  .clinic-review-widget {
+    inset-block-end: 88px;
+    inset-inline-end: 14px;
+  }
+}
+
+.clinic-review-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--c-outline-variant));
+  background-color: rgb(var(--c-inverse-surface));
+  color: rgb(var(--c-inverse-on-surface));
+  box-shadow: var(--sh-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--m-state-dur, 120ms) var(--m-state-ease, ease-out);
+}
+
+.clinic-review-fab:hover {
+  transform: scale(1.06);
+}
+
+.clinic-review-popover {
+  position: absolute;
+  inset-block-end: 54px;
+  inset-inline-end: 0;
+  width: 260px;
+  background-color: rgb(var(--c-surface-container-lowest));
+  color: rgb(var(--c-on-surface));
+  border: 1px solid rgb(var(--c-outline-variant));
+  border-radius: var(--r-md, 16px);
+  box-shadow: var(--sh-lg);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clinic-review-popover[hidden] {
+  display: none;
+}
+
+.clinic-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgb(var(--c-outline-variant));
+}
+
+.clinic-review-link {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(var(--c-primary));
+  text-decoration: underline;
+}
+
+.clinic-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.clinic-review-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--r-sm, 8px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgb(var(--c-on-surface));
+  font-size: 13px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.clinic-review-item:hover {
+  background-color: rgb(var(--c-surface-container-low));
+}
+
+.clinic-review-item.is-active {
+  background-color: rgb(var(--c-primary-container));
+  color: rgb(var(--c-on-primary-container));
+  font-weight: 700;
+}
+
+.clinic-review-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--c-outline-variant));
+  flex-shrink: 0;
+}
+
+.clinic-review-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clinic-review-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-warning-container));
+  color: rgb(var(--c-on-warning-container));
+}
+
+.clinic-review-check {
+  font-size: 16px;
+}
+
+.clinic-review-footer {
+  padding-top: 6px;
+  border-top: 1px solid rgb(var(--c-outline-variant));
+}
+
+.clinic-review-motion-btn {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--r-sm, 8px);
+  border: 1px solid rgb(var(--c-outline-variant));
+  background-color: rgb(var(--c-surface-container-low));
+  color: rgb(var(--c-on-surface-variant));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================================================
+   T5 — Motion System: View Transitions, Shared Elements,
+        Swipe Stack, and Bottom Sheet
+   ========================================================= */
+
+/* Shared element names */
+.vt-card-appointment {
+  view-transition-name: vt-next-appointment;
+}
+
+.vt-patient-hero {
+  view-transition-name: vt-patient-hero;
+}
+
+html[data-motion="none"] .vt-card-appointment,
+html[data-motion="none"] .vt-patient-hero {
+  view-transition-name: none !important;
+}
+
+::view-transition-group(vt-next-appointment),
+::view-transition-group(vt-patient-hero) {
+  animation-duration: var(--m-dur, 220ms);
+  animation-timing-function: var(--m-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Slide transition (Theme 1, RTL: forward enters from the left over dimmed old) */
+@keyframes vtSlideInFromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes vtSlideOutToRight {
+  from {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+  to {
+    transform: translateX(20%);
+    filter: brightness(0.86);
+  }
+}
+
+@keyframes vtSlideOutToLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes vtSlideInFromRight {
+  from {
+    transform: translateX(20%);
+    filter: brightness(0.86);
+  }
+  to {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+}
+
+html[data-motion="slide"]::view-transition-old(root) {
+  z-index: 1;
+  animation: vtSlideOutToRight var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+html[data-motion="slide"]::view-transition-new(root) {
+  z-index: 2;
+  box-shadow: var(--sh-lg);
+  animation: vtSlideInFromLeft var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+html[data-motion="slide"]:active-view-transition-type(back)::view-transition-old(root),
+html[data-motion="slide"][data-vt-dir="back"]::view-transition-old(root) {
+  z-index: 2;
+  box-shadow: var(--sh-lg);
+  animation: vtSlideOutToLeft var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+html[data-motion="slide"]:active-view-transition-type(back)::view-transition-new(root),
+html[data-motion="slide"][data-vt-dir="back"]::view-transition-new(root) {
+  z-index: 1;
+  animation: vtSlideInFromRight var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+/* Zoom transition */
+@keyframes vtZoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(4px);
+  }
+}
+
+@keyframes vtZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html[data-motion="zoom"]::view-transition-old(root) {
+  animation: vtZoomOut var(--m-dur, 320ms) var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+html[data-motion="zoom"]::view-transition-new(root) {
+  animation: vtZoomIn var(--m-dur, 320ms) var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+/* Fade transition */
+@keyframes vtFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html[data-motion="fade"]::view-transition-old(root) {
+  animation: vtFadeOut var(--m-dur, 220ms) var(--m-ease, ease) both;
+}
+
+html[data-motion="fade"]::view-transition-new(root) {
+  animation: vtFadeIn var(--m-dur, 220ms) var(--m-ease, ease) both;
+}
+
+/* None / reduced motion */
+html[data-motion="none"]::view-transition-old(root),
+html[data-motion="none"]::view-transition-new(root),
+html[data-motion="none"]::view-transition-group(*) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+  .vt-card-appointment,
+  .vt-patient-hero {
+    view-transition-name: none !important;
+  }
+}
+
+/* Swipe stack («نصائح د. إبراهيم») */
+.clinic-swipe-stage {
+  position: relative;
+  height: 168px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.clinic-swipe-card {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  min-height: 142px;
+  transition: transform var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1)),
+              opacity var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1));
+  will-change: transform, opacity;
+  cursor: grab;
+}
+
+.clinic-swipe-card.is-dragging {
+  transition: none !important;
+  cursor: grabbing;
+}
+
+html[data-motion="none"] .clinic-swipe-card {
+  transition: none !important;
+}
+
+/* Reusable Bottom Sheet */
+.clinic-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgb(var(--c-on-surface) / 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.clinic-sheet-backdrop[hidden] {
+  display: none;
+}
+
+.clinic-sheet-backdrop.is-open {
+  opacity: 1;
+}
+
+.clinic-sheet-panel {
+  width: 100%;
+  max-width: 390px;
+  background-color: rgb(var(--c-surface-container-lowest));
+  color: rgb(var(--c-on-surface));
+  border-start-start-radius: var(--r-xl, 28px);
+  border-start-end-radius: var(--r-xl, 28px);
+  border: 1px solid rgb(var(--c-outline-variant));
+  border-bottom: none;
+  box-shadow: var(--sh-lg);
+  padding: 10px 20px 24px;
+  transform: translateY(100%);
+  transition: transform var(--m-dur, 220ms) var(--m-ease, cubic-bezier(0.2, 0, 0, 1));
+  touch-action: none;
+}
+
+.clinic-sheet-backdrop.is-open .clinic-sheet-panel {
+  transform: translateY(0);
+}
+
+.clinic-sheet-panel.is-dragging {
+  transition: none !important;
+}
+
+.clinic-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-outline-variant));
+  margin-inline: auto;
+  margin-block-end: 14px;
+  cursor: grab;
+}
+
+html[data-motion="none"] .clinic-sheet-backdrop,
+html[data-motion="none"] .clinic-sheet-panel {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-sheet-backdrop,
+  .clinic-sheet-panel,
+  .clinic-swipe-card {
+    transition: none !important;
+  }
+}
